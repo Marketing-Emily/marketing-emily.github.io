@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <title>Marketing Pinball</title>
-<meta name="claude:search" content="A marketing pinball game scored in dollars that shows why a mix of touchpoints keeps a customer in play. Bumpers, flippers and ramps are channels like Google Search, YouTube, Out of Home, Email and Retargeting; an interest meter fades if nothing happens, a Sale catcher opens a Wine Club whose members pay recurring shipments, and the end screen counts every touchpoint. Red, maroon, blush pink and sky blue palette.">
+<meta name="claude:search" content="A marketing pinball game scored in dollars that shows why a mix of touchpoints builds customer interest. Bumpers, flippers and ramps are channels like SEO, GEO/AEO, PR/Media, YouTube, Email and Paid Search; interest opens the ramps and a Sale hole that grows with warmth, sales open a Wine Club with recurring shipments, and friends told earn bonus balls. Red, maroon, blush pink and sky blue palette.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&display=swap">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#F5E8EE;--ink:#7D0025;--soft:#9a4a62;--btn:#DA0B25;--btnInk:#fff}
@@ -33,7 +33,7 @@ p{margin:0;font:12px system-ui,sans-serif;color:var(--soft);text-align:center;ma
 .wc.on i{box-shadow:0 0 0 2px #c9ccd6,0 0 10px 2px rgba(184,214,247,.9)}
 .stage{flex-shrink:0;display:grid;grid-template-columns:36px auto 36px;column-gap:14px;width:calc(var(--cw) + 100px);justify-content:space-between}
 .stage canvas{grid-column:2}
-#bl{grid-column:1;align-self:end;height:60%}.rc{grid-column:3;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}#br{height:60%}#bp{height:72px}
+#bl{height:calc(var(--cw)*1.05)}.lc{grid-column:1;align-self:end;display:flex;flex-direction:column;gap:8px;margin-bottom:80px}.stage #bh{height:72px;background:#B8D6F7;color:#7D0025}.rc{grid-column:3;align-self:end;display:flex;flex-direction:column;gap:8px}#br{height:calc(var(--cw)*1.05)}#bp{height:72px}
 .wc{display:block;flex-shrink:0;color:#d9b3c2;opacity:.45;font-family:system-ui,sans-serif;text-shadow:none}.wc.on{opacity:1;color:#F5E8EE;filter:drop-shadow(0 0 4px rgba(184,214,247,.9))}#wo{opacity:0}.wc.on #wo{opacity:1}
 .stage button{font:inherit;font-size:13px;letter-spacing:.08em;border:0;border-radius:12px;padding:0;background:var(--btn);color:var(--btnInk);touch-action:none;writing-mode:vertical-rl}
 .stage button:focus-visible{outline:3px solid #B8D6F7;outline-offset:2px}
@@ -60,17 +60,18 @@ p{width:calc(var(--cw) + 100px)}
 <h1 id="wt1">Marketing Pinball</h1>
 <div class="lead">The ball is your customer. Keep them in play long enough to buy, then keep them coming back.</div>
 <ul>
-<li><b>Build interest.</b> Every new touchpoint adds interest. Repeating the same one barely helps, and doing nothing lets the customer drift away.</li>
-<li><b>Warm up a sale.</b> Website and Cellar Door visits, Reviews and Email flows make a sale more likely, and warmer customers spend more.</li>
-<li><b>Grow the Wine Club.</b> A sale opens the Wine Club. Members pay a shipment every 20 seconds and bring the customer back if they drain.</li>
-<li><b>Spread the word.</b> Roll through the Told a friend lanes. Every 20 friends earns a bonus ball.</li>
+<li><b>Build interest.</b> The customer starts cold at 0%. Every new touchpoint adds interest, repeating the same one barely helps, and if interest sits at zero for too long they walk away.</li>
+<li><b>Open the path to purchase.</b> At 55% interest, the Website and Cellar Door ramps and the SALE hole open. At 95%, the ramps light up and become much easier to hit.</li>
+<li><b>Warm up the sale.</b> Ramps and the Reviews stars add warmth. Each level makes the SALE hole bigger and the sale worth more, from $120 up to $210.</li>
+<li><b>Grow the Wine Club.</b> Every sale opens the Wine Club. Members pay an $80 shipment every 20 seconds while the customer stays in play, and the club hole grows as interest rises.</li>
+<li><b>Spread the word.</b> Rolling through a Told a friend lane tells a friend. Every 20 friends earns a bonus ball.</li>
 </ul>
-<div class="ctl">Use Left and Right to flip. Hold Launch (or Space) to pull the plunger, then let go. On a keyboard, Z and / work the flippers.</div>
+<div class="ctl">Left and Right work the flippers. Once the ball is in play, the Paid Search flipper swings out to guard the launch chute. Hold Launch (or Space) to pull the plunger, then let go. On a keyboard, Z and / work the flippers.</div>
 <button id="go">It’s time to launch</button>
 </div></div>
 <div class="dmd"><div class="hud"><div><small>Revenue</small><span id="sc">$0.00</span></div><div><small>Balls</small><span id="lv">3</span></div><div><small>Members</small><span id="mb">0</span></div><div><small>Best</small><span id="bs">$0</span></div><div><small>Sound</small><span id="snd" style="cursor:pointer">On</span></div></div><span id="msg" aria-live="polite">Hold Space to launch</span><div class="row"><span id="wm">Warmth ○○○</span><svg id="wc" class="wc" viewBox="0 0 60 60" width="54" height="54" role="img" aria-label="Wine Club"><defs><radialGradient id="wg" cx="50%" cy="40%"><stop offset="0" stop-color="#0d0006"/><stop offset="1" stop-color="#3d0013"/></radialGradient><path id="wt" d="M12,30 A18,18 0 0 1 48,30"/><path id="wb" d="M9,30 A21,21 0 0 0 51,30"/></defs><circle cx="30" cy="30" r="9" fill="url(#wg)" stroke="#c9ccd6" stroke-width="2"/><text font-size="8.5" font-weight="800" fill="currentColor" text-anchor="middle"><textPath href="#wt" startOffset="50%">WINE CLUB</textPath></text><text id="wo" font-size="8.5" font-weight="800" fill="currentColor" text-anchor="middle"><textPath href="#wb" startOffset="50%">OPEN</textPath></text></svg></div></div>
-<div class="stage"><button id="bl">Left</button><canvas id="c" width="400" height="700"></canvas><div class="rc"><button id="br">Right</button><button id="bp">Launch</button></div></div>
-<p>Keep the customer in play. Each new touchpoint builds interest, repeating the same one barely helps, and doing nothing lets interest fade until they’re gone. Ramps warm up a Sale, a Sale opens the Wine Club, and members keep paying while the customer stays in play. Z or ← and / or → flip · hold Space to launch.</p>
+<div class="stage"><div class="lc"><button id="bh" aria-label="Back to the welcome screen">Rules</button><button id="bl">Left</button></div><canvas id="c" width="400" height="700"></canvas><div class="rc"><button id="br">Right</button><button id="bp">Launch</button></div></div>
+<p>Build interest with a mix of touchpoints: 55% opens the ramps and SALE, and 95% makes the ramps hot. Warm up each sale, grow the Wine Club, and earn a bonus ball for every 20 friends told.</p>
 <script>
 const cv=document.getElementById('c'),x=cv.getContext('2d'),S=5,R=8,G=.22,P=Math.PI;
 const RED='#DA0B25',MAR='#7D0025',PINK='#F5E8EE',BLUE='#B8D6F7';
@@ -82,7 +83,7 @@ const walls=[[20,120,80,40],[80,40,320,40],[320,40,380,100],[380,100,380,690],[2
 const bumps=[[140,200,25,'SEO','SEO','search'],[260,200,25,'GEO/AEO','GEO/AEO','ai'],[200,290,25,'PR/Media','PR/Media','media'],[200,401,20,'Out of Home','Out of Home','billboard'],[68,478,17,'Facebook post','Facebook','like'],[95,525,17,'Instagram post','Instagram','insta'],[70,421,17,'Reel','Reels','reel'],[300,505,17,'Creator Content','Creators','video'],[200,148,17,'YouTube','YouTube','yt'],[125,285,17,'Email flows','Email flows','flow']].map(p=>({x:p[0],y:p[1],r:p[2],l:p[3],t:p[4],i:p[5],k:p[3]==='Email flows',tri:p[3]==='Out of Home',b:['SEO','GEO/AEO','PR/Media','YouTube','Email flows'].includes(p[4]),f:0}));
 const lights=[155,200,245].map(v=>({x:v,on:false})),revs=[392,417,442].map(y=>({y,up:true}));
 const ramps=[{zx:[20,85],zy:[235,305],p:[[40,265],[60,190],[120,110],[300,90]],ex:[-4,1],f:0,n:'Website visit'},{zx:[285,350],zy:[235,305],p:[[325,265],[340,190],[280,110],[100,90]],ex:[4,1],f:0,n:'Cellar Door visit'}];
-const fl=[{px:130,py:600,a:.5,rest:.5,up:-.45,L:62,s:0,l:'Email',n:'mail'},{px:270,py:600,a:P-.5,rest:P-.5,up:P+.45,L:62,s:1,l:'Retargeting',n:'target'},{px:22,py:345,a:.5,rest:.5,up:-.45,L:45,s:0,l:'Paid Ads',n:'tag'},{px:348,py:345,a:P-.5,rest:P-.5,up:P+.45,L:45,s:1,l:'Events',n:'events'},{px:380,py:200,a:-P/2-.05,rest:P-.75,up:P-.1,L:45,s:1,l:'Paid Search',n:'ps',ps:true,lx:316,ly:214}].map(f=>({...f,k:false,w:0}));
+const fl=[{px:130,py:600,a:.5,rest:.5,up:-.45,L:62,s:0,l:'Email',n:'mail'},{px:270,py:600,a:P-.5,rest:P-.5,up:P+.45,L:62,s:1,l:'Retargeting',n:'target'},{px:22,py:345,a:.5,rest:.5,up:-.45,L:45,s:0,l:'Paid Ads',n:'tag'},{px:348,py:345,a:P-.5,rest:P-.5,up:P+.45,L:45,s:1,l:'Events',n:'events'},{px:380,py:200,a:-P/2-.05,rest:P-.75,up:P-.1,L:45,s:1,l:'Paid Search',n:'ps',ps:true,lx:333,ly:236}].map(f=>({...f,k:false,w:0}));
 const SALE={x:322,y:125,n:'SALE',open:true,col:RED},CLUB={x:78,y:125,n:'WINE CLUB',open:false,col:BLUE},catchers=[SALE,CLUB];
 let balls,lives=3,charge=0,pulling=false,over=false,warm=0,friends=0,fsaves=0,banner=0,bannerTxt='',members=0,saves=0,ship=0,cash={tp:0,sale:0,club:0},tc={},tv={},gate=false,interest=0,grace=0,lastTp='',zt=0,saleCd=0,psOn=false;
 const total=()=>cash.tp+cash.sale+cash.club,$=n=>'$'+n.toFixed(2);
@@ -108,7 +109,7 @@ function step(){
   if(b.r){b.t+=1/(S*45);const q=bez(b.r.p,Math.min(b.t,1));b.x=q[0];b.y=q[1];if(b.t>=1){const sl=b.r===ramps[0],tg=sl?SALE:CLUB,dir=sl?1:-1,p=tg.open?(sl?.35+.15*warm:.6):0;if(Math.random()<p){b.vx=dir*1.83;b.vy=1.6}else{b.vx=-dir*(1.5+Math.random()*3);b.vy=1}b.r=null}continue}
   if(b.h){b.h--;b.x=b.c.x;b.y=b.c.y;if(b.c===SALE&&b.h%45===0){add(b.sv/10,'sale');tone(700+(450-b.h),.04,'sine')}
    if(!b.h){b.vx=b.c===SALE?-4:4;b.vy=2;b.cd=200;tone(260,.2,'triangle',700);
-    if(b.c===SALE){CLUB.open=true;say('Wine Club open!')}else{members++;saves++;hud();say('New club member!')}}continue}
+    if(b.c===SALE){CLUB.open=true;say('Wine Club open!')}else{members++;hud();say('New club member!')}}continue}
   if(b.cd)b.cd--;else for(const c of catchers)if(c.open&&Math.hypot(b.x-c.x,b.y-c.y)<hr(c)+2){b.h=450;b.c=c;c.open=false;if(c===SALE){b.sv=120*(1+.25*warm);warm=0;saleCd=255;interest=Math.max(0,interest-35)}b.vx=b.vy=0;say(c===SALE?'Sale! +$'+b.sv+(b.sv>120?' (warm customer)':''):'Joining the club…');tone(440,.3,'sine',880)}
   if(b.h)continue;
   b.vy+=G/S;b.x+=b.vx/S;b.y+=b.vy/S;
@@ -117,7 +118,7 @@ function step(){
   for(const f of fl){if(seg(b,f.px,f.py,f.px+f.L*Math.cos(f.a),f.py+f.L*Math.sin(f.a),6,.3,(cx,cy)=>[-f.w*(cy-f.py),f.w*(cx-f.px)])&&f.l&&f.w){tp(f.l,.1);say(f.l)}}
   for(const u of bumps){if(u.tri){const v=[[u.x-27,u.y-20],[u.x+27,u.y-20],[u.x,u.y+69]];let h=false;for(let k=0;k<3;k++)if(seg(b,...v[k],...v[(k+1)%3],2,.3))h=true;if(h){const m=Math.hypot(b.vx,b.vy)||1,sp=Math.max(m,9);b.vx*=sp/m;b.vy*=sp/m;u.f=12;tp(u.l,.1);say(u.l);tone(600,.07)}continue}const dx=b.x-u.x,dy=b.y-u.y,d=Math.hypot(dx,dy);if(d<R+u.r){b.loop=(b.loop||0)+1;let an=Math.atan2(dy,dx)+(Math.random()-.5)*.5;if(b.loop>5){an=P/2+(Math.random()-.5)*.8;b.loop=0}const nx=Math.cos(an),ny=Math.sin(an),s=Math.max(Math.hypot(b.vx,b.vy),8);b.x=u.x+nx*(R+u.r+1);b.y=u.y+ny*(R+u.r+1);b.vx=nx*s;b.vy=ny*s;if(u.k){b.x=u.x-.8*(R+u.r+1);b.y=u.y-.6*(R+u.r+1);b.vx=-8;b.vy=-6}u.f=12;tp(u.l,.1);say(u.l);tone(520+Math.random()*200,.07)}}
   for(const rp of ramps){if(interest<55)continue;const hot=interest>=95,m=hot?0:(rp.zx[1]-rp.zx[0])*.2;if(b.vy<(hot?-2:-5)&&b.x>rp.zx[0]+m&&b.x<rp.zx[1]-m&&b.y>rp.zy[0]&&b.y<rp.zy[1]){b.r=rp;b.t=0;rp.f=30;tp(rp.n,.5);tone(300,.35,'triangle',1200);warm=Math.min(3,warm+1);say(rp.n+' · sale warmth '+warm+'/3')}}
-  for(const l of lights)if(!l.on&&Math.abs(b.x-l.x)<12&&Math.abs(b.y-90)<10){l.on=true;tp('Told a friend',.1);tone(880,.1,'sine');friends++;if(friends>=20){friends=0;fsaves++;say('20 friends told! Bonus ball earned');tone(523,.3,'triangle',1046)}else say('Told a friend '+friends+'/20');if(lights.every(q=>q.on)){add(1,'tp');say('Bonus +$1');setTimeout(()=>lights.forEach(q=>q.on=false),600)}}
+  for(const l of lights)if(!l.on&&Math.abs(b.x-l.x)<12&&Math.abs(b.y-90)<10){l.on=true;tp('Told a friend',.1);tone(880,.1,'sine');friends++;if(friends>=20){friends=0;lives++;hud();say('20 friends told! Bonus ball +1');tone(523,.3,'triangle',1046)}else say('Told a friend '+friends+'/20');if(lights.every(q=>q.on)){add(1,'tp');say('Bonus +$1');setTimeout(()=>lights.forEach(q=>q.on=false),600)}}
   if(b.loop)b.loop=Math.max(0,b.loop-.004);const sp=Math.hypot(b.vx,b.vy);if(sp>20){b.vx*=20/sp;b.vy*=20/sp}
  }}
 function update(){
@@ -125,16 +126,16 @@ function update(){
   if(gate&&balls.length){if(grace>0)grace--;interest=Math.max(0,interest-.06);if(interest<=0){if(++zt>765){zt=0;balls.forEach(b=>{b.y=999;b.h=0});say('No touchpoints. Customer lost interest')}}else zt=0}
   if(members&&gate&&balls.length&&++ship>=1020){ship=0;add(80*members,'club');say('Club shipment +$'+80*members);tone(523,.15,'sine');setTimeout(()=>tone(784,.2,'sine'),150)}
   const n=balls.length;balls=balls.filter(b=>b.y<720);if(balls.length<n)tone(110,.4,'sawtooth',55);
-  if(!balls.length){if(grace>0){grace=0;relaunch('Quick save! Customer back in play')}else if(saves>0||fsaves>0){const m=saves>0;if(m)saves--;else fsaves--;relaunch(m?'A member came back!':'A friend came along! Bonus ball')}
+  if(!balls.length){if(grace>0){grace=0;relaunch('Quick save! Customer back in play')}
    else{lives--;hud();if(lives<=0){over=true;msg.textContent='Game over'}else newBall()}}}
  for(const u of bumps)if(u.f)u.f--;for(const r of ramps)if(r.f)r.f--;if(banner){banner--;if(!banner)msg.textContent=over?'Game over':'Marketing Pinball'}const wt='Interest '+Math.ceil(interest)+'%'+(interest>=95?' · ramps hot!':interest>=55?' · ramps & sale open':' · 55% opens ramps & sale')+'\nWarmth '+'●'.repeat(warm)+'○'.repeat(3-warm)+'\nFriends '+friends+'/20';if(wm.textContent!==wt)wm.textContent=wt;wc.classList.toggle('on',CLUB.open);}
-let acc=0,last=0;function tick(ts){if(!last)last=ts;acc+=Math.min(ts-last,100);last=ts;while(acc>=19.6){acc-=19.6;update()}draw();requestAnimationFrame(tick)}
+let acc=0,last=0;function tick(ts){if(!last)last=ts;acc+=Math.min(ts-last,100);last=ts;while(acc>=19.6){acc-=19.6;if(ready)update()}draw();requestAnimationFrame(tick)}
 const RP=ramps.map(r=>{const a=[];for(let i=0;i<=30;i++)a.push(bez(r.p,i/30));return a});
 function poly(p,dx=0,dy=0){x.beginPath();p.forEach((q,i)=>x[i?'lineTo':'moveTo'](q[0]+dx,q[1]+dy));x.fill()}
 function pl(p){x.beginPath();p.forEach((q,i)=>x[i?'lineTo':'moveTo'](q[0],q[1]));x.stroke()}
 function chrome(p){x.strokeStyle='#8b8f9c';x.lineWidth=4;pl(p);x.strokeStyle='#f4f6fa';x.lineWidth=1.3;pl(p)}
 function arcText(t,cx,cy,rad,col,fs,sp=0,bg,bt){x.save();x.font='800 '+fs+'px system-ui, sans-serif';const tw=(x.measureText(t).width+sp*t.length)/rad;if(bg){x.strokeStyle=bg;x.lineWidth=fs+8;x.lineCap='round';x.beginPath();x.arc(cx,cy,rad,(bt?P/2:-P/2)-tw/2,(bt?P/2:-P/2)+tw/2);x.stroke()}x.fillStyle=col;x.textAlign='center';x.textBaseline='middle';const g=bt?-1:1;let a=(bt?P/2:-P/2)-g*tw/2;for(const ch of t){const cw=g*(x.measureText(ch).width+sp)/rad;a+=cw/2;x.save();x.translate(cx+rad*Math.cos(a),cy+rad*Math.sin(a));x.rotate(a+g*P/2);x.fillText(ch,0,0);x.restore();a+=cw/2}x.restore()}
-function pathText(t,q,col){x.save();x.font='800 12px system-ui, sans-serif';x.fillStyle=col;x.textAlign='center';x.textBaseline='middle';let d=20,k=0,acc=0;const L=i=>Math.hypot(q[i+1][0]-q[i][0],q[i+1][1]-q[i][1]);for(const ch of t){const cw=x.measureText(ch).width;d+=cw/2;while(k<q.length-2&&acc+L(k)<d){acc+=L(k);k++}const s=(d-acc)/L(k);x.save();x.translate(q[k][0]+(q[k+1][0]-q[k][0])*s,q[k][1]+(q[k+1][1]-q[k][1])*s);x.rotate(Math.atan2(q[k+1][1]-q[k][1],q[k+1][0]-q[k][0]));x.fillText(ch,0,0);x.restore();d+=cw/2}x.restore()}
+function pathText(t,q,col,d0=20){x.save();x.font='800 12px system-ui, sans-serif';x.fillStyle=col;x.textAlign='center';x.textBaseline='middle';let d=d0,k=0,acc=0;const L=i=>Math.hypot(q[i+1][0]-q[i][0],q[i+1][1]-q[i][1]);for(const ch of t){const cw=x.measureText(ch).width;d+=cw/2;while(k<q.length-2&&acc+L(k)<d){acc+=L(k);k++}const s=(d-acc)/L(k);x.save();x.translate(q[k][0]+(q[k+1][0]-q[k][0])*s,q[k][1]+(q[k+1][1]-q[k][1])*s);x.rotate(Math.atan2(q[k+1][1]-q[k][1],q[k+1][0]-q[k][0]));x.fillText(ch,0,0);x.restore();d+=cw/2}x.restore()}
 function rib(t,X,Y,a,f){x.save();x.translate(X,Y);x.rotate(a);x.font='800 12px system-ui, sans-serif';const w=x.measureText(t).width+14;x.fillStyle=f?BLUE:MAR;x.beginPath();RR(-w/2,-10,w,20,10);x.fill();x.fillStyle=f?MAR:PINK;x.textAlign='center';x.textBaseline='middle';x.fillText(t,0,.5);x.restore()}
 function badge(n,X,Y){x.fillStyle=BLUE;x.beginPath();x.arc(X,Y,9,0,7);x.fill();ic(n,X,Y,12,MAR)}
 function plate(t,X,Y,n,fs=9,rt){x.font='800 '+fs+'px system-ui, sans-serif';const w=x.measureText(t).width+(n?28:14);x.fillStyle='rgba(0,0,0,.3)';x.beginPath();RR(X-w/2,Y-10,w,20,10);x.fill();x.strokeStyle='rgba(245,232,238,.55)';x.lineWidth=1;x.stroke();if(n)badge(n,rt?X+w/2-10:X-w/2+10,Y);x.fillStyle=PINK;x.textAlign='center';x.textBaseline='middle';x.fillText(t,X+(n?(rt?-9:9):0),Y+.5);x.textBaseline='alphabetic'}
@@ -155,12 +156,12 @@ function draw(){
  for(const r of revs){x.fillStyle=r.up?PINK:'#2a0010';x.beginPath();RR(336,r.y-11,10,22,3);x.fill();if(r.up)ic('star',341,r.y,9,MAR,2.4)}plate('Reviews',290,417,'star',13);
  for(const l of lights){const g=x.createRadialGradient(l.x,87,1,l.x,90,11);g.addColorStop(0,l.on?'#fff':'#7a1030');g.addColorStop(1,l.on?BLUE:'#4a0016');x.fillStyle=g;x.beginPath();x.ellipse(l.x,90,8,11,0,0,7);x.fill();x.strokeStyle='#c9ccd6';x.lineWidth=1.5;x.stroke()}
  x.fillStyle=PINK;x.font='24px Bungee, Impact, sans-serif';const tk=136/x.measureText('TOLD A FRIEND').width;x.font=(24*tk).toFixed(1)+'px Bungee, Impact, sans-serif';x.textAlign='center';x.fillText('TOLD A FRIEND',200,66);
- x.save();x.globalAlpha=.2;x.font='24px Bungee, Impact, sans-serif';x.fillText('MARKETING',200,512);x.fillText('PINBALL',200,540);x.restore();
+ x.save();x.globalAlpha=.2;x.font='24px Bungee, Impact, sans-serif';const mk=Math.min(24,24*128/x.measureText('MARKETING').width);x.font=mk.toFixed(1)+'px Bungee, Impact, sans-serif';x.fillText('MARKETING',194,493);x.fillText('PINBALL',194,493+mk*1.15);x.restore();
  glow(322,125,SALE.open);bottle(322,165,80,'#4a0016');
  glow(78,125,CLUB.open);carton(53,129,50,32,12);carton(57,103,42,26,10);for(const bx of [66,78,90]){x.fillStyle='#4a0016';x.strokeStyle=PINK;x.lineWidth=1;x.fillRect(bx-2,89,5,14);x.strokeRect(bx-2,89,5,14);x.fillStyle=RED;x.fillRect(bx-2,87,5,3)}
  for(const c of catchers){const r=hr(c),lv=c===SALE?warm:clv();x.setLineDash([3,4]);x.lineWidth=1.5;for(let k=1;k<=3;k++){x.strokeStyle=k<=lv?'rgba(184,214,247,.95)':'rgba(184,214,247,.35)';x.beginPath();x.arc(c.x,c.y,16+5*k,0,7);x.stroke()}x.setLineDash([]);
   x.globalAlpha=c.open?1:.4;const g=x.createRadialGradient(c.x,c.y-3,2,c.x,c.y,r);g.addColorStop(0,'#0d0006');g.addColorStop(1,'#3d0013');x.fillStyle=g;x.beginPath();x.arc(c.x,c.y,r,0,7);x.fill();x.strokeStyle='#c9ccd6';x.lineWidth=2.5;x.stroke();x.strokeStyle='rgba(0,0,0,.55)';x.lineWidth=3;x.beginPath();x.arc(c.x,c.y,r-3,P*1.1,P*1.9);x.stroke();
-  x.shadowColor='rgba(0,0,0,.9)';x.shadowBlur=4;arcText(c.n,c.x,c.y,42,PINK,13,1,MAR);x.shadowColor='transparent';x.shadowBlur=0;badge(c===SALE?'cart':'grapes',c===SALE?c.x-50:c.x+50,c.y+6);x.globalAlpha=1}
+  x.shadowColor='rgba(0,0,0,.9)';x.shadowBlur=4;arcText(c.n,c.x,c.y,42,PINK,13,1,MAR);x.shadowColor='transparent';x.shadowBlur=0;badge(c===SALE?'cart':'grapes',c===SALE?c.x+36:c.x+50,c===SALE?c.y+36:c.y+6);x.globalAlpha=1}
  x.save();x.beginPath();[[20,120],[80,40],[320,40],[380,100],[380,700],[20,700]].forEach((q,i)=>x[i?'lineTo':'moveTo'](q[0],q[1]));x.clip();x.globalAlpha=.22;for(const u of bumps)ic(u.i,u.x,u.y,u.r>20?125:90,BLUE,1.4);x.restore();
  for(const u of bumps){const big=u.r>20,lf=u.x<200;x.strokeStyle='rgba(245,232,238,.22)';x.lineWidth=1;if(!u.tri){x.beginPath();x.arc(u.x,u.y,u.r+15,0,7);x.stroke()}
   if(u.tri){const w=u.t.split(' ');rib(w.slice(0,-1).join(' '),u.x-25,u.y+28,1.276,u.f);rib(w[w.length-1],u.x+25,u.y+28,-1.276,u.f)}else arcText(u.t,u.x,u.y,u.r+11,u.f?MAR:PINK,12,1,u.f?BLUE:MAR,u.b);
@@ -169,7 +170,7 @@ function draw(){
   ic(u.i,u.x,u.y,big?22:15,MAR)}
  for(let j=0;j<2;j++){const r=ramps[j],q=RP[j],off=s=>q.map((p,i)=>{const n=q[Math.min(i+1,30)],m=q[Math.max(i-1,0)],dx=n[0]-m[0],dy=n[1]-m[1],l=Math.hypot(dx,dy)||1;return[p[0]-dy/l*s,p[1]+dx/l*s]}),A=off(11),B=off(-11),sh=[...A,...[...B].reverse()];
   x.fillStyle='rgba(0,0,0,.35)';poly(sh,5,8);x.fillStyle=r.f?'rgba(184,214,247,.6)':'rgba(184,214,247,.3)';poly(sh);
-  x.strokeStyle='rgba(245,232,238,.3)';x.lineWidth=1;for(let i=2;i<30;i+=3)pl([A[i],B[i]]);chrome(A);chrome(B);pathText(r.n,q,PINK);
+  x.strokeStyle='rgba(245,232,238,.3)';x.lineWidth=1;for(let i=2;i<30;i+=3)pl([A[i],B[i]]);chrome(A);chrome(B);pathText(r.n,q,PINK,j?80:20);
   const [ax,ay]=r.p[0];x.globalAlpha=interest>=95?1:interest>=55?.45:.2;x.fillStyle=r.f||interest>=95?PINK:BLUE;for(let k=0;k<2;k++)poly([[ax,ay+16+k*10],[ax-7,ay+24+k*10],[ax+7,ay+24+k*10]]);x.globalAlpha=1;if(interest<55){x.strokeStyle='#c9ccd6';x.lineWidth=6;pl([[ax-15,ay+8],[ax+15,ay+8]]);x.strokeStyle=RED;x.lineWidth=3;pl([[ax-15,ay+8],[ax+15,ay+8]])}}
  for(const f of fl)if(f.l){const th=Math.cos(f.rest)<0?f.rest-P:f.rest,e=f.L<50?f.L/2+18:-12,mx=f.px+e*Math.cos(f.rest),my=f.py+e*Math.sin(f.rest);x.save();x.translate(f.lx||mx+16*Math.sin(th),f.ly||my-16*Math.cos(th));x.rotate(th);plate(f.l,0,0,f.n,13,f.l==='Retargeting');x.restore()}
  for(const f of fl){const t=[[f.px,f.py],[f.px+f.L*Math.cos(f.a),f.py+f.L*Math.sin(f.a)]];x.strokeStyle=PINK;x.lineWidth=f.L>50?14:12;pl(t);x.strokeStyle=RED;x.lineWidth=f.L>50?10:8;pl(t);x.fillStyle=PINK;x.beginPath();x.arc(f.px,f.py,3,0,7);x.fill()}
@@ -193,6 +194,7 @@ addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k in K)flip(K[k],fal
 function hold(el,on,off){el.addEventListener('pointerdown',e=>{e.preventDefault();on()});['pointerup','pointerleave','pointercancel'].forEach(t=>el.addEventListener(t,off))}
 hold(bl,()=>flip(0,true),()=>flip(0,false));hold(br,()=>flip(1,true),()=>flip(1,false));hold(bp,()=>pull(true),()=>pull(false));
 cv.addEventListener('pointerdown',e=>{e.preventDefault();const r=cv.getBoundingClientRect(),i=e.clientX-r.left<r.width/2?0:1;flip(i,true);const up=()=>{flip(i,false);removeEventListener('pointerup',up)};addEventListener('pointerup',up)});
+bh.onclick=()=>{ready=false;pulling=false;charge=0;fl.forEach(f=>f.k=false);welcome.classList.remove('hide');go.focus()};
 go.onclick=()=>{ready=true;welcome.classList.add('hide');tone(523,.12,'sine');say('Hold Launch, then let go')};
 document.addEventListener('dblclick',e=>e.preventDefault());document.addEventListener('gesturestart',e=>e.preventDefault());
 hud();requestAnimationFrame(tick);
